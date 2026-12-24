@@ -73,9 +73,9 @@ alters a verdict.
 
 The flow:
 
-1. **Open an issue** with the published text, the corrected text and the
-   source.
-2. **Decision:** for v0.x the maintainer decides, in the open, on the issue
+1. **Open an issue or a pull request** with the published text, the corrected
+   text and the source.
+2. **Decision:** for v0.x the maintainer decides, in the open, on that
    thread.
 3. **Landing:** the correction is applied to `main` and to any open release
    branch. The CHANGELOG gets an entry under an "Errata" heading that quotes

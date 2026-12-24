@@ -9,7 +9,7 @@ migration note.** The specification document carries its own version. It
 changes only through the amendment process; corrections that change no verdict
 and no identifier go through the errata process (see CONTRIBUTING.md).
 
-## v0.3.1 — 2026-10-22 — Citation metadata, `--version` and one erratum
+## v0.3.1 — 2026-12-24 — Citation metadata, `--version` and one erratum
 
 Tooling release plus the erratum below. **Schemas, validation logic and conformance vectors are unchanged**; every verdict from 0.3.0 is identical.
 
@@ -18,7 +18,7 @@ Tooling release plus the erratum below. **Schemas, validation logic and conforma
 No verdict and no identifier changes.
 
 - **Number range in the `klm-canonical/1` prose** (`KLM-Specification.md`, canonicalization item 1; `schema/conformance/canonical/README.md`; `_jcs_number` docstring in `schema/sign_attestation.py`). Published: plain notation for "1e-7 < |x| < 1e21". Corrected: 1e-6 ≤ |x| < 1e21. The normative reference (RFC 8785), the code and the vectors (`plain-1e-6`, `exp-1e-7`, `exp-1.5e-7`) already used the correct bound; an implementation that followed the published range literally fails `exp-1.5e-7`.
-- `CONTRIBUTING.md` now defines what an erratum is and how one lands.
+- `CONTRIBUTING.md` now defines what an erratum is and how one lands. This one was proposed and applied in [pull request 1](https://github.com/omasim/KLM/pull/1).
 
 ### Other changes
 

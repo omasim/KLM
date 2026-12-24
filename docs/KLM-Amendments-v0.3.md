@@ -99,7 +99,7 @@ written against (A17). No published record changes verdict.
 
   Migration: emit `klm-gamma/1.1` with `attributed_mass`, stamp `klm-label/2.0`, and remove the override.
 
-  > **Closed 2026-09-30 — note added 2026-10-22 (v0.3.1), text above kept as published.** The migration landed
+  > **Closed 2026-09-30 — note added 2026-12-24 (v0.3.1), text above kept as published.** The migration landed
   > after v0.3.0 was tagged (2026-09-30 16:08:05 UTC): reference platform commit `69246d2` (authored
   > 2026-09-30 16:48:55 UTC, committed 16:57:15 UTC) emits
   > `klm-gamma/1.1` with `attributed_mass` and per-component `component_status`, stamps `klm-label/2.0`, and the
