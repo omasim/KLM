@@ -43,6 +43,7 @@ import json
 import math
 import os
 import secrets
+import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -86,7 +87,7 @@ def _jcs_number(x: float) -> str:
 
     Digits come from repr() (shortest round-trip, same digit string as
     ES's "shortest s, closest to the value"); layout follows ES
-    Number::toString: plain notation for 1e-7 < |x| < 1e21, otherwise
+    Number::toString: plain notation for 1e-6 <= |x| < 1e21, otherwise
     d[.ddd]e±n. -0 serialises as 0."""
     if math.isnan(x) or math.isinf(x):
         raise CanonicalizationError(f"non-finite number {x!r} has no canonical form (JCS)")
@@ -381,6 +382,15 @@ def main(argv: list[str]) -> int:
 
 def cli() -> None:
     """Console-script entry point (pip install klm-conformance)."""
+    if sys.argv[1:] == ["--version"]:
+        try:
+            from . import __version__
+        except ImportError:  # run as a file: `python3 schema/<tool>.py --version` (README)
+            import pathlib
+            __version__ = re.search(r'__version__ = "([^"]+)"',
+                                    pathlib.Path(__file__).with_name("__init__.py").read_text()).group(1)
+        print(f"klm-conformance {__version__}")
+        raise SystemExit(0)
     raise SystemExit(main(sys.argv[1:]))
 
 

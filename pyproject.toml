@@ -4,10 +4,11 @@ build-backend = "hatchling.build"
 
 [project]
 name = "klm-conformance"
-version = "0.3.0"
+dynamic = ["version"]
 description = "KLM (Knowledge Layers Model) conformance toolchain — validators, signed envelopes, hash-chained logs, disclosure views. Stdlib-only."
 readme = "README.md"
 license = { text = "Apache-2.0" }
+authors = [{ name = "Ömer Asım Öztürk" }]
 requires-python = ">=3.9"
 # Deliberately empty: third-party verification must need nothing but Python.
 dependencies = []
@@ -15,6 +16,8 @@ dependencies = []
 [project.urls]
 Specification = "https://github.com/omasim/KLM"
 Changelog = "https://github.com/omasim/KLM/blob/main/CHANGELOG.md"
+Citation = "https://github.com/omasim/KLM/blob/main/CITATION.cff"
+Issues = "https://github.com/omasim/KLM/issues"
 
 [project.scripts]
 klm-validate = "klm_conformance.validate_attestation:cli"
@@ -26,6 +29,9 @@ klm-disclose = "klm_conformance.disclosure:cli"
 # Modules ship under the klm_conformance namespace — never as bare
 # top-level modules (generic names like `disclosure` would collide in
 # user environments).
+[tool.hatch.version]
+path = "schema/__init__.py"
+
 [tool.hatch.build.targets.wheel]
 packages = ["schema"]
 

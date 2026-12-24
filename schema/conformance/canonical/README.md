@@ -40,7 +40,7 @@ not have seen it.
   U+007F and U+2028/2029. Lone surrogates are refused.
 - Numbers are written exactly as ECMAScript `Number.prototype.toString` writes
   them: the shortest round-trip digits, with no `.0` on integral values, and
-  `-0` becomes `0`. Plain notation is used for 1e-7 < |x| < 1e21. Outside that
+  `-0` becomes `0`. Plain notation is used for 1e-6 ≤ |x| < 1e21. Outside that
   range the form is `d[.ddd]e±n`, e.g. `1e+21` or `1.5e-7`.
   `NaN`/`±Infinity` are refused.
 - Integers outside ±(2^53−1) (`Number.MAX_SAFE_INTEGER`, I-JSON) are refused,

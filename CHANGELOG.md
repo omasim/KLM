@@ -5,8 +5,30 @@ All notable changes to the KLM standard and its conformance toolchain.
 Versioning promise: wire schemas (`klm-gamma`, `klm-attestation`) follow
 semantic intent — **additive fields bump the minor version and never break
 existing validators; breaking changes bump the major version and ship with a
-migration note.** The specification document carries its own version and
-changes only through the amendment process (see CONTRIBUTING.md).
+migration note.** The specification document carries its own version. It
+changes only through the amendment process; corrections that change no verdict
+and no identifier go through the errata process (see CONTRIBUTING.md).
+
+## v0.3.1 — 2026-12-24 — Citation metadata, `--version` and one erratum
+
+Tooling release plus the erratum below. **Schemas, validation logic and conformance vectors are unchanged**; every verdict from 0.3.0 is identical.
+
+### Errata
+
+No verdict and no identifier changes.
+
+- **Number range in the `klm-canonical/1` prose** (`KLM-Specification.md`, canonicalization item 1; `schema/conformance/canonical/README.md`; `_jcs_number` docstring in `schema/sign_attestation.py`). Published: plain notation for "1e-7 < |x| < 1e21". Corrected: 1e-6 ≤ |x| < 1e21. The normative reference (RFC 8785), the code and the vectors (`plain-1e-6`, `exp-1e-7`, `exp-1.5e-7`) already used the correct bound; an implementation that followed the published range literally fails `exp-1.5e-7`.
+- `CONTRIBUTING.md` now defines what an erratum is and how one lands. This one was proposed and applied in [pull request 1](https://github.com/omasim/KLM/pull/1).
+
+### Other changes
+
+- Every console script (`klm-validate`, `klm-validate-gamma`, `klm-sign`, `klm-log`, `klm-disclose`) answers `--version` with `klm-conformance <version>`, so a third party can record which verifier produced a verdict without inspecting the installed package. Any other argument list behaves exactly as before.
+- `docs/KLM-Amendments-v0.3.md` A3: a dated closure note under "Open conformance gap" — the reference platform's γ migration landed on 2026-09-30, after the release (tag `v0.3.0` 16:08:05 UTC; commit `69246d2` authored 16:48:55 UTC, committed 16:57:15 UTC); the published text is kept.
+- White paper §11: a status paragraph naming the public artifacts behind roadmap steps 1, 3, 4 (specification commit, schema ids, `klm-conformance`) and stating that steps 5–6 remain open.
+- `SECURITY.md` added: scope, supported versions, and private vulnerability reporting for verification bypasses. `CONTRIBUTING.md` and the conformance-question issue template now send a record that passes a level it should not to that private channel instead of a public issue.
+- `README.md`: a "Citing" section (specification reference commit, `CITATION.cff`, Zenodo DOI policy, `--version`) and links to the project pages.
+- `pyproject.toml`: author metadata, `Citation` and `Issues` project URLs, and a package version read from `schema/__init__.py`.
+- `CITATION.cff` and `.zenodo.json` added; this release is the first archived on Zenodo (DOI appears in the README once minted). `v0.3.0` (`459aa899c42d27afcbaf475546542b7d17d2cc29`) remains the specification-v0.3 reference commit; errata are applied after it and listed in this file. Both files reference the KLM paper, [arXiv:2610.42066](https://arxiv.org/abs/2610.42066).
 
 ## v0.3.0 — 2026-09-30 — Specification v0.3
 
