@@ -87,7 +87,7 @@ def _jcs_number(x: float) -> str:
 
     Digits come from repr() (shortest round-trip, same digit string as
     ES's "shortest s, closest to the value"); layout follows ES
-    Number::toString: plain notation for 1e-7 < |x| < 1e21, otherwise
+    Number::toString: plain notation for 1e-6 <= |x| < 1e21, otherwise
     d[.ddd]e±n. -0 serialises as 0."""
     if math.isnan(x) or math.isinf(x):
         raise CanonicalizationError(f"non-finite number {x!r} has no canonical form (JCS)")

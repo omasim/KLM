@@ -11,5 +11,6 @@ labels: conformance
 
 **Your reading of the spec** — which section you believe governs this case.
 
-> If you constructed a record that PASSES a level it should not — mark this
-> issue clearly as an adversarial finding. That is our most urgent issue type.
+> If you constructed a record that PASSES a level it should not, do not open a
+> public issue. Report it privately: https://github.com/omasim/KLM/security/advisories/new
+> (see [SECURITY.md](https://github.com/omasim/KLM/blob/main/SECURITY.md)).

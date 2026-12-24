@@ -33,7 +33,9 @@ revisions.
 
 ## Amendment process
 
-The specification changes only through amendments. The flow:
+The specification changes only through amendments. Corrections that change no
+verdict and no identifier are errata (see [Errata](#errata) below). The
+amendment flow:
 
 1. **Open an issue** with the `amendment-proposal` template: the problem,
    the smallest spec change that fixes it, and at least one concrete record
@@ -51,16 +53,60 @@ The specification changes only through amendments. The flow:
    plus a migration note. Validators must keep accepting the previous
    minor line.
 
+## Errata
+
+An erratum corrects text that misstates something the specification, its
+schemas, its validators or its conformance vectors already fix. It is not an
+amendment. A correction is an erratum only if all of the following hold:
+
+1. **No verdict changes.** Every validator verdict and every conformance
+   vector is identical before and after the correction.
+2. **No identifier changes.** The specification version, the schema ids, and
+   every formula, method and canonicalization id stay as they are.
+3. **The correction is checkable.** It names the source that shows the
+   published text is wrong: a normative reference, a conformance vector or
+   validator code.
+
+Anything else is an amendment and follows the process above. That includes a
+new or relaxed MUST, a new field, a changed threshold and any change that
+alters a verdict.
+
+The flow:
+
+1. **Open an issue** with the published text, the corrected text and the
+   source.
+2. **Decision:** for v0.x the maintainer decides, in the open, on the issue
+   thread.
+3. **Landing:** the correction is applied to `main` and to any open release
+   branch. The CHANGELOG gets an entry under an "Errata" heading that quotes
+   the replaced text.
+4. **History:** tagged releases are not rewritten. The published wording
+   stays readable in the tag and in the CHANGELOG entry.
+
 ## Code contributions
 
 The toolchain is deliberately **stdlib-only Python** — a third party must be
 able to verify with nothing but a Python interpreter. PRs that add a runtime
 dependency to the verification path will be declined regardless of how good
-the library is. Test additions, adversarial examples that *should* fail but
-don't, and clarity fixes are always welcome.
+the library is. Test additions and clarity fixes are always welcome. An
+adversarial example that *should* fail but doesn't goes through the private
+channel below first, not into a public PR.
 
 ## Reporting adversarial wins
 
 If you construct a record that games the ladder — passes a level it should
 not — that's not a bug report, that's a **security report for an epistemic
-system**, and it's the most urgent issue type we have. Mark it clearly.
+system**, and it's the most urgent report we receive.
+
+**Do not open a public issue for it.** Use GitHub's private vulnerability
+reporting (**Security → Report a vulnerability**,
+https://github.com/omasim/KLM/security/advisories/new) and include what
+[SECURITY.md](SECURITY.md) asks for: the `klm-conformance` version, the
+record, the command you ran, and the verdict you expected. The report stays
+private until a fix and an advisory are published; after that, the record is
+welcome as a public adversarial example.
+
+This covers anything the verifier accepts but should reject, or rejects but
+should accept. If you are unsure whether a record is a bypass, report it
+privately first. Ambiguous or wrong specification text belongs in a public
+issue.

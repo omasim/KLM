@@ -21,6 +21,11 @@
   ],
   "related_identifiers": [
     {
+      "identifier": "10.48550/arXiv.2610.42066",
+      "relation": "isDescribedBy",
+      "resource_type": "publication-preprint"
+    },
+    {
       "identifier": "https://pypi.org/project/klm-conformance/",
       "relation": "isSupplementTo",
       "resource_type": "software"
