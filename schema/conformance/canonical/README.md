@@ -140,11 +140,9 @@ supplies those digits. Run your implementation against `vectors.json`.
 - The **out-of-range integer** reject vectors can only be checked by an
   implementation that parses exact integers. A JavaScript parser has already
   rounded the value to a double.
-- **Older verifiers.** A verifier from v0.2.2 or earlier ignores the new
-  declaration. It still accepts `klm-canonical/1` envelopes whose bytes happen
-  to match both forms. For any other record it reports "record_hash mismatch
-  — record was altered", which is a false tamper alarm. Upgrade verifiers
-  before relying on new envelopes. The envelope schema id is still
-  `klm-attestation-envelope/0.1`.
+- **Older verifiers.** New envelopes carry the schema id
+  `klm-attestation-envelope/0.2`. A verifier from v0.2.2 or earlier rejects
+  them by that id; it does not check the signature. Upgrade verifiers before
+  relying on new envelopes.
 - This pack covers the KLM reference toolchain only. Canonical forms that
   other products use for their own receipts are separate formats.
