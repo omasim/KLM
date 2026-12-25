@@ -9,6 +9,18 @@ migration note.** The specification document carries its own version. It
 changes only through the amendment process; corrections that change no verdict
 and no identifier go through the errata process (see CONTRIBUTING.md).
 
+## Unreleased
+
+### Errata
+
+No verdict and no identifier changes.
+
+- **Envelope schema id in `schema/conformance/canonical/README.md`** ("Honest gaps", older verifiers). Published: "The envelope schema id is still `klm-attestation-envelope/0.1`", and a verifier from v0.2.2 or earlier "still accepts `klm-canonical/1` envelopes whose bytes happen to match both forms" and otherwise reports "record_hash mismatch — record was altered". Corrected: new envelopes carry `klm-attestation-envelope/0.2`, and those verifiers reject them by schema id. Sources: Specification §6.4 item 3, `ENVELOPE_SCHEMA_ID` in `schema/sign_attestation.py`, and the check "new envelopes are klm-attestation-envelope/0.2" in `run_conformance.py`.
+
+### Documentation
+
+- `README.md`: the Zenodo DOIs.
+
 ## v0.3.1 — 2026-12-24 — Citation metadata, `--version` and one erratum
 
 Tooling release plus the erratum below. **Schemas, validation logic and conformance vectors are unchanged**; every verdict from 0.3.0 is identical.
